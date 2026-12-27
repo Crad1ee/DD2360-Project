@@ -1,0 +1,11 @@
+V2 wmma_16x16_v2(const __half *, const __half *, float *, const float *, int, int, int)
+V4 void wmma_v4<0, 0>(const __half *, const __half *, float *, const float *, int, int)
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum V2 18923119.0 V4 116462.0 change=-99.385%
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum V2 1005010.0 V4 499686.0 change=-50.280%
+sm__inst_executed_pipe_tensor.sum V2 4718592.0 V4 4718592.0 change=0.000%
+smsp__inst_executed.sum V2 276824064.0 V4 15538176.0 change=-94.387%
+sm__warps_active.avg.pct_of_peak_sustained_active V2 97.01 V4 31.74 change=-67.282%
+lts__t_sectors_srcunit_tex_op_read.sum V2 35380891.0 V4 9384716.0 change=-73.475%
+smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct V2 66.06 V4 32.97 change=-50.091%
+smsp__warp_issue_stalled_barrier_per_warp_active.pct V2 10.3 V4 11.61 change=12.718%
+smsp__inst_executed_pipe_lsu.sum V2 45121536.0 V4 3237888.0 change=-92.824%

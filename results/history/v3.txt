@@ -1,0 +1,143 @@
+GEMM M=4096 N=3072 K=768. No bias, preconverted FP16. CUDA Event median of 24 round means (2 runs x 12 rounds x 100 calls per kernel).
+kernel4: 0.8451675 ms / 22.86807 TFLOPS (24 rounds), range 0.824688..0.854323 ms
+V1: 1.3189270 ms / 14.65385 TFLOPS (24 rounds), range 1.317376..1.355919 ms
+V2: 1.0466305 ms / 18.46626 TFLOPS (24 rounds), range 1.043958..1.064711 ms
+V3: 1.0765750 ms / 17.95263 TFLOPS (24 rounds), range 1.070250..1.089956 ms
+V3 vs V2 0.972185x time increase 2.8610%, throughput change -2.7815%, median difference 29.9445 us, mean increase 29.7767 us, wins 0/24
+V1/V3 speedup 1.225114x, kernel4/V3 speedup 0.785052x
+NCU (separate profiles, unmodified clocks and caches, five launches per kernel, median shown). Each count is per GEMM.
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum V2 18908390.0 V3 22915.0 delta -99.87881% raw [18911318.0, 18913948.0, 18908390.0, 18906756.0, 18903924.0] [22809.0, 22197.0, 22915.0, 24418.0, 25651.0]
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum V2 663894.0 V3 975846.0 delta +46.98822% raw [663894.0, 673413.0, 663145.0, 665677.0, 653473.0] [976722.0, 973936.0, 975846.0, 983090.0, 951521.0]
+l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum V2 38120246.0 V3 19106521.0 delta -49.87829% raw [38120246.0, 38129707.0, 38127871.0, 38118143.0, 38112878.0] [19110058.0, 19098489.0, 19106713.0, 19106521.0, 19101476.0]
+l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum V2 19538262.0 V3 19850214.0 delta +1.59662% raw [19538262.0, 19547781.0, 19537513.0, 19540045.0, 19527841.0] [19851090.0, 19848304.0, 19850214.0, 19857458.0, 19825889.0]
+sm__inst_executed_pipe_tensor.sum V2 4718592.0 V3 4718592.0 delta +0.00000% raw [4718592.0, 4718592.0, 4718592.0, 4718592.0, 4718592.0] [4718592.0, 4718592.0, 4718592.0, 4718592.0, 4718592.0]
+smsp__inst_executed.sum V2 276824064.0 V3 276873216.0 delta +0.01776% raw [276824064.0, 276824064.0, 276824064.0, 276824064.0, 276824064.0] [276873216.0, 276873216.0, 276873216.0, 276873216.0, 276873216.0]
+sm__warps_active.avg.pct_of_peak_sustained_active V2 97.94 V3 98.0 delta +0.06126% raw [97.95, 97.94, 97.94, 97.91, 97.92] [98.14, 98.0, 97.89, 98.12, 97.68]
+sm__throughput.avg.pct_of_peak_sustained_elapsed V2 47.34 V3 45.96 delta -2.91508% raw [47.04, 47.34, 47.58, 47.05, 47.49] [45.88, 46.12, 46.47, 45.96, 45.79]
+lts__t_sectors_srcunit_tex_op_read.sum V2 31169312.0 V3 31145730.0 delta -0.07566% raw [31321500.0, 31169312.0, 30901287.0, 31332309.0, 31044273.0] [31353933.0, 31145730.0, 30953236.0, 31084276.0, 31275330.0]
+lts__throughput.avg.pct_of_peak_sustained_elapsed V2 57.19 V3 56.03 delta -2.02833% raw [56.92, 57.26, 57.55, 57.04, 57.19] [55.83, 55.68, 56.8, 56.03, 56.15]
+smsp__warp_issue_stalled_barrier_per_warp_active.pct V2 10.38 V3 9.97 delta -3.94990% raw [10.38, 10.43, 10.36, 10.4, 10.38] [9.97, 9.82, 10.07, 9.94, 10.0]
+smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct V2 5.14 V3 3.11 delta -39.49416% raw [5.09, 5.2, 5.33, 5.14, 5.03] [3.11, 3.12, 3.11, 3.11, 3.06]
+smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct V2 67.5 V3 71.58 delta +6.04444% raw [67.95, 67.3, 67.29, 67.5, 68.31] [71.3, 71.74, 71.23, 71.58, 71.98]
+smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct V2 1.74 V3 0.62 delta -64.36782% raw [1.69, 1.85, 2.06, 1.74, 1.62] [0.62, 0.64, 0.58, 0.62, 0.59]
+smsp__inst_executed_pipe_lsu.sum V2 45121536.0 V3 45121536.0 delta +0.00000% raw [45121536.0, 45121536.0, 45121536.0, 45121536.0, 45121536.0] [45121536.0, 45121536.0, 45121536.0, 45121536.0, 45121536.0]
+Total read+write conflicts per launch: [[19575212.0, 19587361.0, 19571535.0, 19572433.0, 19557397.0], [999531.0, 996133.0, 998761.0, 1007508.0, 977172.0]] median V2 19572433.0 V3 998761.0 reduction 94.89710%
+# Original kernel resource usage from the benchmark build
+ptxas info    : Compiling entry function '_ZN6dd236013wmma_16x16_v3EPK6__halfS2_PfPKfiii' for 'sm_89'
+ptxas info    : Function properties for _ZN6dd236013wmma_16x16_v3EPK6__halfS2_PfPKfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 31 registers, used 1 barriers, 7168 bytes smem, 396 bytes cmem[0]
+--
+ptxas info    : Compiling entry function '_ZN6dd236013wmma_16x16_v2EPK6__halfS2_PfPKfiii' for 'sm_89'
+ptxas info    : Function properties for _ZN6dd236013wmma_16x16_v2EPK6__halfS2_PfPKfiii
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 1 barriers, 6144 bytes smem, 396 bytes cmem[0]
+# Correctness (same FP16 inputs, uniformly sampled with mt19937 seed 42, rounded to half).
+# Outputs prefilled with NaNs. CPU FP64 on small problems, cuBLAS FP16/FP32 plus host bias on larger ones. abs error <= 1e-4 + 1e-5*abs(ref).
+32x32x16 bias=0 n=1024 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=4.47034836e-07 rel_L2=6.28212015e-08
+32x32x16 bias=1 n=1024 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=4.47034836e-07 rel_L2=6.24805713e-08
+96x64x48 bias=0 n=6144 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=2.34134495e-06 rel_L2=1.23421441e-07
+96x64x48 bias=1 n=6144 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=1.98371708e-06 rel_L2=1.22945621e-07
+128x256x64 bias=0 n=32768 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=3.16894148e-06 rel_L2=1.52897811e-07
+128x256x64 bias=1 n=32768 ref=CPU_FP64 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=3.52656934e-06 rel_L2=1.51564924e-07
+4096x3072x768 bias=0 n=12582912 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x3072x768 bias=1 n=12582912 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x768x3072 bias=0 n=3145728 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x768x3072 bias=1 n=3145728 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x2304x768 bias=0 n=9437184 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x2304x768 bias=1 n=9437184 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x768x768 bias=0 n=3145728 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x768x768 bias=1 n=3145728 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x50304x768 bias=0 n=206045184 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+4096x50304x768 bias=1 n=206045184 ref=cuBLAS_FP16_FP32 nonfinite=0 bitdiff_V2=0 bad=0 maxAbs=0 rel_L2=0
+# Small shapes under memcheck
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+# Small shapes under initcheck
+========= ERROR SUMMARY: 0 errors
+# Small shapes under synccheck
+========= ERROR SUMMARY: 0 errors
+# Small shapes under racecheck
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+# Unprofiled runs (build line includes an example output path)
+2026-12-26T19:57:05+01:00
+name, driver_version, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4070 Ti SUPER, 595.99.02, 36, 210 MHz, 15707 MiB, 0 %
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2026 NVIDIA Corporation
+Version 2026.3.1.0 (build 38829034) (public-release)
+nvcc --threads=0 --use_fast_math -std=c++17 -O3 -arch=sm_89 -lineinfo -Xptxas=-v dev/cuda/bench_wmma.cu -lcublas -lcublasLt -lnvidia-ml -o /tmp/bench_wmma
+c0b7780be264f4cc594146933c8f769198b0737e9ec4f3c0d99e2348c29af60b  dev/cuda/wmma_16x16.cuh
+2f7ffca7a856fd6c2a19b514cbf97e1f4c0fb15db148245d5c7420faafd36c26  dev/cuda/wmma_16x16_v2.cuh
+d4e11d4ba8060bdda830932590c130ed6e712a3775aee06a618f03688ef41fc9  dev/cuda/wmma_16x16_v3.cuh
+9d4c7103f1d7d12f33549c4c3ce92b11cc077a9c71bb93fe3e197d876c79e60c  train_gpt2_fp32.cu
+5990edfa1655b18ff2ee9aed1dd580366f98f5f7fad1e6f22783a78911ec480c  dev/cuda/bench_wmma.cu
+Trial 1
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=12
+Round    Order               kernel4 (ms)   V1 (ms)   V2 (ms)   V3 (ms)   V2/V3
+    1    kernel4/V1/V3/V2      0.849582  1.355151  1.045463  1.072269   0.9750x
+    2    V1/V2/kernel4/V3      0.850667  1.317376  1.045052  1.087181   0.9612x
+    3    V2/V3/V1/kernel4      0.825733  1.317622  1.044938  1.071951   0.9748x
+    4    V3/kernel4/V2/V1      0.838687  1.318554  1.059802  1.082337   0.9792x
+    5    kernel4/V1/V3/V2      0.846403  1.349774  1.045125  1.071752   0.9752x
+    6    V1/V2/kernel4/V3      0.824688  1.317816  1.045635  1.089118   0.9601x
+    7    V2/V3/V1/kernel4      0.844934  1.318031  1.045102  1.072507   0.9744x
+    8    V3/kernel4/V2/V1      0.849039  1.318952  1.057782  1.084137   0.9757x
+    9    kernel4/V1/V3/V2      0.840704  1.354680  1.043958  1.072349   0.9735x
+   10    V1/V2/kernel4/V3      0.852081  1.318653  1.045913  1.085307   0.9637x
+   11    V2/V3/V1/kernel4      0.826460  1.318268  1.045453  1.072404   0.9749x
+   12    V3/kernel4/V2/V1      0.852316  1.324462  1.064711  1.078968   0.9868x
+
+Kernel    Inputs   Median (ms)   TFLOPS   vs kernel4
+kernel4   FP32        0.845668   22.855    1.0000x
+V1        FP16        1.318604   14.657    0.6413x
+V2        FP16        1.045458   18.487    0.8089x
+V3        FP16        1.075738   17.967    0.7861x
+V2 speedup vs V1 = 1.2613x
+V3 speedup vs V2 = 0.9719x (time saved -2.90%)
+V3 speedup vs V1 = 1.2258x
+Relative L2 vs kernel4: V1 0.026085%   V2 0.026085%   V3 0.026085%
+V2 vs V1 mismatches: 0 / 12582912
+V3 vs V2 mismatches: 0 / 12582912
+name, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB]
+NVIDIA GeForce RTX 4070 Ti SUPER, 44, 2790 MHz, 15707 MiB
+Trial 2
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=12
+Round    Order               kernel4 (ms)   V1 (ms)   V2 (ms)   V3 (ms)   V2/V3
+    1    kernel4/V1/V3/V2      0.849756  1.339181  1.047815  1.072660   0.9768x
+    2    V1/V2/kernel4/V3      0.832492  1.317466  1.045849  1.089884   0.9596x
+    3    V2/V3/V1/kernel4      0.850575  1.318861  1.045965  1.072137   0.9756x
+    4    V3/kernel4/V2/V1      0.851574  1.317404  1.057789  1.089248   0.9711x
+    5    kernel4/V1/V3/V2      0.827657  1.339546  1.047429  1.070250   0.9787x
+    6    V1/V2/kernel4/V3      0.845401  1.318298  1.048441  1.088964   0.9628x
+    7    V2/V3/V1/kernel4      0.845793  1.324913  1.048541  1.074182   0.9761x
+    8    V3/kernel4/V2/V1      0.827689  1.328037  1.059072  1.089956   0.9717x
+    9    kernel4/V1/V3/V2      0.844593  1.355919  1.047542  1.070326   0.9787x
+   10    V1/V2/kernel4/V3      0.828221  1.318902  1.045688  1.082300   0.9662x
+   11    V2/V3/V1/kernel4      0.828785  1.321636  1.047296  1.073670   0.9754x
+   12    V3/kernel4/V2/V1      0.854323  1.324297  1.058385  1.089530   0.9714x
+
+Kernel    Inputs   Median (ms)   TFLOPS   vs kernel4
+kernel4   FP32        0.844997   22.873    1.0000x
+V1        FP16        1.322966   14.609    0.6387x
+V2        FP16        1.047678   18.448    0.8065x
+V3        FP16        1.078241   17.925    0.7837x
+V2 speedup vs V1 = 1.2628x
+V3 speedup vs V2 = 0.9717x (time saved -2.92%)
+V3 speedup vs V1 = 1.2270x
+Relative L2 vs kernel4: V1 0.026085%   V2 0.026085%   V3 0.026085%
+V2 vs V1 mismatches: 0 / 12582912
+V3 vs V2 mismatches: 0 / 12582912
+name, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB]
+NVIDIA GeForce RTX 4070 Ti SUPER, 46, 2790 MHz, 15707 MiB
+# Nsight Compute invocation, from the project directory after compiling as above
+metrics='l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared_op_ld.sum,l1tex__data_pipe_lsu_wavefronts_mem_shared_op_st.sum,sm__inst_executed_pipe_tensor.sum,smsp__inst_executed.sum,sm__warps_active.avg.pct_of_peak_sustained_active,sm__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sectors_srcunit_tex_op_read.sum,lts__throughput.avg.pct_of_peak_sustained_elapsed,smsp__warp_issue_stalled_barrier_per_warp_active.pct,smsp__warp_issue_stalled_short_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_long_scoreboard_per_warp_active.pct,smsp__warp_issue_stalled_mio_throttle_per_warp_active.pct,smsp__inst_executed_pipe_lsu.sum'
+for v in v2 v3; do
+    ncu --kernel-name-base function -k "regex:^wmma_16x16_$v$" -s 30 -c 5 --metrics "$metrics" --cache-control none --clock-control none --target-processes application-only --page raw --csv --print-units base --log-file "/tmp/$v.csv" /tmp/bench_wmma
+done
+# Caches were not flushed and clocks were not locked. The profiles are not used for timing.

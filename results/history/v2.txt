@@ -1,0 +1,108 @@
+CUDA Event results: 2 runs x 12 rounds x 100 calls per kernel, median of round means
+kernel4: 0.8474470 ms / 22.80656 TFLOPS, range 0.819036..0.866652 ms
+V1: 1.3305510 ms / 14.52583 TFLOPS, range 1.317434..1.362729 ms
+V2: 1.0466600 ms / 18.46574 TFLOPS, range 1.043814..1.068296 ms
+V1/V2 1.271235x time saved 21.336%, throughput gain 27.124%, wins 24/24
+K4/V2 0.809668x, V2 time above K4 23.507%
+NCU separate process with unmodified clocks and caches. Median of three samples with raw values.
+dram__bytes_read.sum V1 10929152.0 V2 10910592.0 raw [10929152.0, 10929152.0, 10922624.0] [10932224.0, 10910592.0, 10909568.0]
+dram__bytes_write.sum V1 30052480.0 V2 30061824.0 raw [30263168.0, 30052480.0, 30038016.0] [30146176.0, 30061824.0, 30056064.0]
+dram__throughput.avg.pct_of_peak_sustained_elapsed V1 4.79 V2 6.0 raw [4.8, 4.79, 4.78] [6.0, 6.01, 6.0]
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum V1 0.0 V2 18909586.0 raw [0.0, 0.0, 0.0] [18911753.0, 18906657.0, 18909586.0]
+l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum V1 0.0 V2 667210.0 raw [0.0, 0.0, 0.0] [667210.0, 663573.0, 671621.0]
+l1tex__t_sector_hit_rate.pct V1 56.36 V2 20.31 raw [56.48, 56.36, 56.35] [20.09, 20.38, 20.31]
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum V1 150994944.0 V2 37748736.0 raw [150994944.0, 150994944.0, 150994944.0] [37748736.0, 37748736.0, 37748736.0]
+EXCLUDED: L2 hit rate inconsistent in replay V1 [98.7, 98.66, 99.37] V2 [100.01, 100.77, 99.57]
+lts__t_sectors_srcunit_tex_op_read.sum V1 65836002.0 V2 31033996.0 raw [65836002.0, 66117471.0, 65714994.0] [31143065.0, 30741545.0, 31033996.0]
+L2 read sector reduction 52.862%
+lts__throughput.avg.pct_of_peak_sustained_elapsed V1 93.63 V2 57.36 raw [93.63, 93.7, 93.14] [57.42, 57.36, 57.15]
+sm__inst_executed_pipe_tensor.sum V1 4718592.0 V2 4718592.0 raw [4718592.0, 4718592.0, 4718592.0] [4718592.0, 4718592.0, 4718592.0]
+sm__throughput.avg.pct_of_peak_sustained_elapsed V1 15.85 V2 46.23 raw [15.85, 15.84, 15.92] [46.16, 46.77, 46.23]
+EXCLUDED: L2 hit-rate retry, alternating V1/V2 ('99.26', '102.08', '98.74', '99.77', '98.92', '100.88')
+# Untimed validation of V2 output with prefilled NaNs, V1 bitwise comparison, CPU double or cuBLAS FP16 inputs and FP32 accumulation
+# bias applied by CPU to reference. abs tolerance 1e-4 + 1e-5*abs(reference). Seed 42.
+# Also recompiled and rechecked after comment-only changes, identical results.
+d0ad34496d6d00db25ff197b2aa8f09a20a65f94cea5930062ab79e0eda86c8a  dev/cuda/wmma_16x16_v2.cuh
+32x32x16 bias=0 n=1024 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=4.76837158e-07 rel_L2=6.9533447e-08
+32x32x16 bias=1 n=1024 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=4.76837158e-07 rel_L2=7.28309985e-08
+96x64x48 bias=0 n=6144 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=1.90734863e-06 rel_L2=1.25884334e-07
+96x64x48 bias=1 n=6144 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=1.90734863e-06 rel_L2=1.28063335e-07
+128x256x64 bias=0 n=32768 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=2.86102295e-06 rel_L2=1.54862712e-07
+128x256x64 bias=1 n=32768 nonfinite=0 bitdiff_V1=0 ref=CPU_FP64 bad=0 maxAbs=2.86102295e-06 rel_L2=1.54088314e-07
+4096x3072x768 bias=0 n=12582912 nonfinite=0 bitdiff_V1=0 ref=cuBLAS_FP16 bad=0 maxAbs=0 rel_L2=0
+4096x3072x768 bias=1 n=12582912 nonfinite=0 bitdiff_V1=0 ref=cuBLAS_FP16 bad=0 maxAbs=0 rel_L2=0
+4096x768x3072 bias=0 n=3145728 nonfinite=0 bitdiff_V1=0 ref=cuBLAS_FP16 bad=0 maxAbs=0 rel_L2=0
+4096x768x3072 bias=1 n=3145728 nonfinite=0 bitdiff_V1=0 ref=cuBLAS_FP16 bad=0 maxAbs=0 rel_L2=0
+# Small shapes under memcheck
+========= LEAK SUMMARY: 0 bytes leaked in 0 allocations
+========= ERROR SUMMARY: 0 errors
+# Small shapes under initcheck
+========= ERROR SUMMARY: 0 errors
+# Small shapes under synccheck
+========= ERROR SUMMARY: 0 errors
+# Small shapes under racecheck
+========= RACECHECK SUMMARY: 0 hazards displayed (0 errors, 0 warnings)
+# NCU command reproduced with output paths in /tmp, once per kernel (wmma_16x16 and wmma_16x16_v2)
+ncu --kernel-name-base function -k "regex:^$name$" -s 30 -c 3 --metrics 'lts__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,l1tex__t_sector_hit_rate.pct,lts__t_sectors_srcunit_tex_op_read.sum,l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,dram__bytes_write.sum,sm__inst_executed_pipe_tensor.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum,l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum' --cache-control none --clock-control none --target-processes application-only --page raw --csv --print-units base --log-file "/tmp/$name.csv" /tmp/bench_wmma
+# Unprofiled runs (build line includes an example output path)
+2026-12-26T13:58:29+01:00
+name, driver_version, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4070 Ti SUPER, 595.99.02, 37, 660 MHz, 15707 MiB, 0 %
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+nvcc --threads=0 --use_fast_math -std=c++17 -O3 -arch=sm_89 -lineinfo -Xptxas=-v dev/cuda/bench_wmma.cu -lcublas -lcublasLt -lnvidia-ml -o /tmp/bench_wmma
+6a58bd3d6a1bbc63f43e042f08b5f745131c9ab4a75e271dd1b82f1e08dc8ee6  dev/cuda/bench_wmma.cu
+c0b7780be264f4cc594146933c8f769198b0737e9ec4f3c0d99e2348c29af60b  dev/cuda/wmma_16x16.cuh
+9a5732d8a2c7f7c7b1241954847e97931624625bd8f4cc1e58ce2a7a636fb016  dev/cuda/wmma_16x16_v2.cuh
+9d4c7103f1d7d12f33549c4c3ce92b11cc077a9c71bb93fe3e197d876c79e60c  train_gpt2_fp32.cu
+Trial 1
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=12
+Round    Order            kernel4 (ms)   V1 (ms)   V2 (ms)   V1/V2
+    1    kernel4/V1/V2      0.853135  1.344481  1.046621   1.2846x
+    2    V2/V1/kernel4      0.844094  1.317693  1.046425   1.2592x
+    3    V1/V2/kernel4      0.823295  1.344726  1.047317   1.2840x
+    4    kernel4/V2/V1      0.861592  1.322703  1.058860   1.2492x
+    5    V2/kernel4/V1      0.831747  1.339634  1.047634   1.2787x
+    6    V1/kernel4/V2      0.830227  1.317771  1.062419   1.2404x
+    7    kernel4/V1/V2      0.849867  1.361961  1.046059   1.3020x
+    8    V2/V1/kernel4      0.839258  1.317434  1.046999   1.2583x
+    9    V1/V2/kernel4      0.849868  1.359205  1.046507   1.2988x
+   10    kernel4/V2/V1      0.864604  1.318162  1.065830   1.2367x
+   11    V2/kernel4/V1      0.848456  1.362729  1.046699   1.3019x
+   12    V1/kernel4/V2      0.819036  1.317704  1.057545   1.2460x
+
+Kernel    Inputs   Median (ms)   TFLOPS   vs kernel4
+kernel4   FP32        0.846275   22.838    1.0000x
+V1        FP16        1.331169   14.519    0.6357x
+V2        FP16        1.047158   18.457    0.8082x
+V2 speedup vs V1 = 1.2712x
+Relative L2 vs kernel4: V1 0.026085%   V2 0.026085%
+V2 vs V1 mismatches: 0 / 12582912
+Trial 2
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=12
+Round    Order            kernel4 (ms)   V1 (ms)   V2 (ms)   V1/V2
+    1    kernel4/V1/V2      0.836176  1.348485  1.045484   1.2898x
+    2    V2/V1/kernel4      0.828631  1.318041  1.046507   1.2595x
+    3    V1/V2/kernel4      0.850858  1.353766  1.044617   1.2959x
+    4    kernel4/V2/V1      0.864338  1.317855  1.057987   1.2456x
+    5    V2/kernel4/V1      0.842220  1.351526  1.046354   1.2917x
+    6    V1/kernel4/V2      0.849243  1.317824  1.068296   1.2336x
+    7    kernel4/V1/V2      0.850131  1.338399  1.046426   1.2790x
+    8    V2/V1/kernel4      0.846438  1.318420  1.046323   1.2601x
+    9    V1/V2/kernel4      0.831520  1.339026  1.045780   1.2804x
+   10    kernel4/V2/V1      0.866652  1.321326  1.056573   1.2506x
+   11    V2/kernel4/V1      0.842076  1.353789  1.043814   1.2970x
+   12    V1/kernel4/V2      0.850647  1.318185  1.061347   1.2420x
+
+Kernel    Inputs   Median (ms)   TFLOPS   vs kernel4
+kernel4   FP32        0.847840   22.796    1.0000x
+V1        FP16        1.329862   14.533    0.6375x
+V2        FP16        1.046390   18.471    0.8103x
+V2 speedup vs V1 = 1.2709x
+Relative L2 vs kernel4: V1 0.026085%   V2 0.026085%
+V2 vs V1 mismatches: 0 / 12582912
+temperature.gpu, clocks.current.sm [MHz], memory.free [MiB]
+47, 2790 MHz, 15707 MiB

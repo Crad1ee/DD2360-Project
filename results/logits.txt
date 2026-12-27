@@ -1,0 +1,4 @@
+allocated 5706 MiB for activations
+WMMA forward: QKV, attention projection, MLP up/down, vocabulary head. FP16 workspace 79.69 MiB.
+B=4 T=1024 V=50257 valid_logits=205852672 nonfinite=0 V4_vs_V1_bitdiff=0
+V4 vs kernel4 rel_L2=0.0010062107 max_abs=1.96360779 top1_agree=4085/4096 (99.7314%)

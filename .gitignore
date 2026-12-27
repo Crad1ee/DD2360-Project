@@ -1,0 +1,9 @@
+/build/
+/runs/
+/dev/data/
+*.bin
+*.o
+*.ncu-rep
+*.log
+__pycache__/
+.DS_Store

@@ -1,0 +1,96 @@
+CUDA Events, aggregate of 24 round means (3 runs, 8 rounds each, 100 kernels per round per implementation)
+kernel4: median=0.8475175 ms  22.80467 TFLOPS  range=0.824463..0.866888 ms
+WMMA: median=1.3274445 ms  14.55982 TFLOPS  range=1.316801..1.358848 ms
+kernel4_ms / wmma_ms = 0.638458x, WMMA time increase = 56.627%, additional time = 0.4799270 ms
+kernel4 faster in 24 / 24 rounds
+NCU separate process, median of three launches per kernel, no clock locking, no cache flush
+dram__bytes_read.sum (byte) kernel4=6.09677e+06 WMMA=1.09249e+07  raw [kernel4, WMMA] [6212352.0, 6096768.0, 6070912.0] [10924928.0, 10951808.0, 10912896.0]
+dram__bytes_write.sum (byte) kernel4=3.00602e+07 WMMA=3.00667e+07  raw [kernel4, WMMA] [30091264.0, 30051584.0, 30060160.0] [30084992.0, 30066688.0, 30021504.0]
+dram__throughput.avg.pct_of_peak_sustained_elapsed (%) kernel4=6.51 WMMA=4.77  raw [kernel4, WMMA] [6.52, 6.51, 6.48] [4.68, 4.77, 4.8]
+l1tex__t_sector_hit_rate.pct (%) kernel4=7.58 WMMA=56.61  raw [kernel4, WMMA] [7.58, 7.57, 7.59] [56.62, 56.33, 56.61]
+l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum (sector) kernel4=1.88744e+07 WMMA=1.50995e+08  raw [kernel4, WMMA] [18874368.0, 18874368.0, 18874368.0] [150994944.0, 150994944.0, 150994944.0]
+lts__t_sector_hit_rate.pct (%) kernel4=99.14 WMMA=98.93  raw [kernel4, WMMA] [99.16, 99.14, 99.14] [98.74, 99.21, 98.93]
+lts__t_sectors_srcunit_tex_op_read.sum (sector) kernel4=1.88379e+07 WMMA=6.5794e+07  raw [kernel4, WMMA] [18835556.0, 18837948.0, 18837988.0] [65793970.0, 65921359.0, 65681127.0]
+L1TEX to L2 read sector ratio: 3.4926x
+lts__throughput.avg.pct_of_peak_sustained_elapsed (%) kernel4=24.77 WMMA=93.51  raw [kernel4, WMMA] [24.77, 24.83, 24.75] [93.87, 93.02, 93.51]
+sm__inst_executed_pipe_tensor.sum (inst) kernel4=0 WMMA=4.71859e+06  raw [kernel4, WMMA] [0.0, 0.0, 0.0] [4718592.0, 4718592.0, 4718592.0]
+sm__throughput.avg.pct_of_peak_sustained_elapsed (%) kernel4=59.28 WMMA=15.87  raw [kernel4, WMMA] [59.32, 59.24, 59.28] [15.83, 15.87, 15.88]
+
+# Independent untimed check after 10 warmups, matching device inputs and FP32 accumulation (temporary test)
+kernel4 vs cuBLAS matched input type (FP32_PEDANTIC) n=12582912 nonfinite=0 rel_L2=3.09905005e-07 max_abs=3.43322754e-05
+WMMA vs cuBLAS matched input type (FP16 x FP16 -> FP32) n=12582912 nonfinite=0 rel_L2=0 max_abs=0
+
+# Tensor instructions from the WMMA kernel, excerpt
+		Function : _ZN6dd236010wmma_16x16EPK6__halfS2_PfPKfiii         /*0570*/                   HMMA.16816.F32 R8, R16.reuse, R26, R8 ;                  /* 0x0000001a1008723c */
+		Function : _ZN6dd236010wmma_16x16EPK6__halfS2_PfPKfiii         /*0590*/                   HMMA.16816.F32 R12, R16, R22, R12 ;                      /* 0x00000016100c723c */
+		Function : _ZN6dd236010wmma_16x16EPK6__halfS2_PfPKfiii         /*0710*/                   HMMA.16816.F32 R8, R16.reuse, R26, R8 ;                  /* 0x0000001a1008723c */
+
+# Profile command (separate from CUDA Event timing)
+ncu --kernel-name-base function -k 'regex:^(matmul_forward_kernel4|wmma_16x16)$' --filter-mode per-launch-config --launch-skip 30 --launch-count 3 --metrics lts__throughput.avg.pct_of_peak_sustained_elapsed,dram__throughput.avg.pct_of_peak_sustained_elapsed,sm__throughput.avg.pct_of_peak_sustained_elapsed,lts__t_sector_hit_rate.pct,l1tex__t_sector_hit_rate.pct,lts__t_sectors_srcunit_tex_op_read.sum,l1tex__t_sectors_pipe_lsu_mem_global_op_ld.sum,dram__bytes_read.sum,dram__bytes_write.sum,sm__inst_executed_pipe_tensor.sum --cache-control none --clock-control none --target-processes application-only --page raw --csv --print-units base /tmp/bench_wmma
+
+# Standalone timing runs, no profiler (build line shows a reproducible /tmp output path)
+2026-12-25T19:56:07+01:00
+name, driver_version, temperature.gpu, clocks.current.sm [MHz], memory.free [MiB], utilization.gpu [%]
+NVIDIA GeForce RTX 4070 Ti SUPER, 595.99.02, 36, 210 MHz, 15707 MiB, 0 %
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2026 NVIDIA Corporation
+Built on Tue_Sep_01_08:45:21_PDT_2026
+Cuda compilation tools, release 13.4, V13.4.92
+Build cuda_13.4.r13.4/compiler.38855100_0
+nvcc --threads=0 --use_fast_math -std=c++17 -O3 -arch=sm_89 -lineinfo dev/cuda/bench_wmma.cu -lcublas -lcublasLt -lnvidia-ml -o /tmp/bench_wmma
+a9f2161faf737355f2087b8e95e5e270992f2a8deba0e23306fe941702eee723  dev/cuda/bench_wmma.cu
+820a7555858c12e190abd080d38b7e4925fd92b5f14cee7941f11994f3165127  dev/cuda/wmma_16x16.cuh
+9d4c7103f1d7d12f33549c4c3ce92b11cc077a9c71bb93fe3e197d876c79e60c  train_gpt2_fp32.cu
+Trial 1
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=8
+Round    First       kernel4 (ms)    WMMA (ms)    Speedup
+    1    kernel4       0.854189     1.344503    0.6353x
+    2    WMMA          0.842964     1.317169    0.6400x
+    3    kernel4       0.859587     1.340764    0.6411x
+    4    WMMA          0.844911     1.316801    0.6416x
+    5    kernel4       0.861891     1.354476    0.6363x
+    6    WMMA          0.839158     1.317509    0.6369x
+    7    kernel4       0.861768     1.337997    0.6441x
+    8    WMMA          0.824463     1.317208    0.6259x
+
+Kernel     Inputs   Median (ms)    TFLOPS
+kernel4    FP32        0.849550     22.750
+WMMA       FP16        1.327753     14.556
+Speedup (kernel4_ms / wmma_ms) = 0.6398x
+WMMA vs kernel4: relative L2 = 0.026085% (12582912 outputs)
+Trial 2
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=8
+Round    First       kernel4 (ms)    WMMA (ms)    Speedup
+    1    kernel4       0.831160     1.348586    0.6163x
+    2    WMMA          0.828938     1.317106    0.6294x
+    3    kernel4       0.864338     1.339992    0.6450x
+    4    WMMA          0.846070     1.317865    0.6420x
+    5    kernel4       0.861708     1.347010    0.6397x
+    6    WMMA          0.846897     1.317781    0.6427x
+    7    kernel4       0.862853     1.358848    0.6350x
+    8    WMMA          0.825457     1.317965    0.6263x
+
+Kernel     Inputs   Median (ms)    TFLOPS
+kernel4    FP32        0.846483     22.833
+WMMA       FP16        1.328979     14.543
+Speedup (kernel4_ms / wmma_ms) = 0.6369x
+WMMA vs kernel4: relative L2 = 0.026085% (12582912 outputs)
+Trial 3
+GEMM M=4096 N=3072 K=768 | no bias | cast excluded | warmup=10 repeats=100 rounds=8
+Round    First       kernel4 (ms)    WMMA (ms)    Speedup
+    1    kernel4       0.849692     1.354537    0.6273x
+    2    WMMA          0.846592     1.317569    0.6425x
+    3    kernel4       0.862751     1.354578    0.6369x
+    4    WMMA          0.830177     1.318722    0.6295x
+    5    kernel4       0.866888     1.336167    0.6488x
+    6    WMMA          0.831806     1.317816    0.6312x
+    7    kernel4       0.864502     1.344538    0.6430x
+    8    WMMA          0.848138     1.318623    0.6432x
+
+Kernel     Inputs   Median (ms)    TFLOPS
+kernel4    FP32        0.848915     22.767
+WMMA       FP16        1.327444     14.560
+Speedup (kernel4_ms / wmma_ms) = 0.6395x
+WMMA vs kernel4: relative L2 = 0.026085% (12582912 outputs)
+temperature.gpu, clocks.current.sm [MHz], memory.free [MiB]
+44, 2790 MHz, 15707 MiB
