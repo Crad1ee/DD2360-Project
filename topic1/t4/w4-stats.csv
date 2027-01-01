@@ -1,0 +1,41 @@
+Generating SQLite file runs/topic1-m1vyZEec/w4.sqlite from runs/topic1-m1vyZEec/w4.nsys-rep
+Processing [runs/topic1-m1vyZEec/w4.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/nvtx_gpu_proj_sum.py]... 
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:update,PushPop,4226246909,4226830140,5,845249381.8,848008635.0,830196097,852512227,8661104.9,2960,592.0,0.0,4.0
+:backward,PushPop,3303818856,19013813,5,660763771.2,661975277.0,645239430,668795677,9258229.7,1580,316.0,1.0,0.0
+:forward,PushPop,837152014,837700267,5,167430402.8,168689688.0,161545982,169973368,3377306.2,1365,273.0,1.0,49.0
+:head,PushPop,109221148,111712,5,21844229.6,21905644.0,21619439,22114057,217024.1,15,3.0,2.0,0.0
+:down,PushPop,99913564,1280999,60,1665226.1,1681200.0,1374419,1755695,77327.5,180,3.0,2.0,0.0
+:up,PushPop,96751408,1501338,60,1612523.5,1619264.5,1355122,1700399,74896.0,180,3.0,2.0,0.0
+:qkv,PushPop,73926676,1509353,60,1232111.3,1236948.5,1039542,1377875,66355.6,180,3.0,2.0,0.0
+:optimizer,PushPop,67765456,57794,5,13553091.2,13553054.0,13551677,13554268,1128.0,5,1.0,1.0,0.0
+:proj,PushPop,27274425,1242387,60,454573.8,458044.0,379164,479196,21313.6,180,3.0,2.0,0.0
+:clear,PushPop,16470688,386280,5,3294137.6,3293504.0,3290432,3298912,3340.8,10,2.0,1.0,0.0
+
+Processing [runs/topic1-m1vyZEec/w4.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+31.8,1337255783,245,5458186.9,4646227.0,1199861,95469856,12490705.9,volta_sgemm_128x64_nn
+20.5,863848172,240,3599367.4,4152104.0,1151669,5565418,1495181.7,volta_sgemm_128x64_nt
+14.9,624396096,125,4995168.8,1663536.0,1580145,85547559,16397296.8,volta_sgemm_64x64_nt
+5.9,246628522,240,1027618.8,1149493.0,280573,1529010,421584.9,"void dd2360::wmma_v4<(bool)1, (bool)0>(const __half *, const __half *, float *, const float *, int, int)"
+5.7,240290022,120,2002416.9,2118987.0,1412402,2327369,189936.3,volta_sgemm_128x64_tn
+5.3,224598202,120,1871651.7,1870941.5,1719759,1996397,64641.8,volta_sgemm_64x64_nn
+2.5,103258807,5,20651761.4,20715064.0,20431099,20911093,212474.3,"void dd2360::wmma_v4<(bool)0, (bool)1>(const __half *, const __half *, float *, const float *, int, int)"
+1.9,79191367,60,1319856.1,1319123.0,1314259,1333395,4061.4,"softmax_autoregressive_backward_kernel(float *, const float *, const float *, int, int, int, float)"
+1.6,67765456,5,13553091.2,13553054.0,13551677,13554268,1128.0,"adamw_kernel2(float *, float *, float *, float *, long, float, float, float, float, float, float, float)"
+1.5,65163369,60,1086056.1,1085797.5,1078741,1095285,3533.4,"softmax_forward_kernel5(float *, float, const float *, int, int)"
+1.3,56683259,490,115680.1,80271.0,16352,1106709,139281.3,"dd2360::fp32_to_fp16(__half *, const float *, unsigned long)"
+1.2,52055497,5,10411099.4,10392955.0,10366364,10492699,49522.3,"fused_classifier_kernel3(float *, float *, float *, const float *, const int *, int, int, int, int)"
+1.1,47266395,125,378131.2,377692.0,374908,390684,2501.5,"layernorm_backward_kernel2(float *, float *, float *, const float *, const float *, const float *, const float *, const float *, int, int, int)"
+1.0,40528090,240,168867.0,149358.5,91296,290333,80503.9,"matmul_backward_bias_kernel4(float *, const float *, int, int, int)"
+0.8,34285171,60,571419.5,570810.5,568186,579386,2334.3,"gelu_backward_kernel(float *, const float *, const float *, int)"
+0.6,24587569,60,409792.8,409756.0,403068,419292,3384.0,"gelu_forward_kernel(float *, const float *, int)"
+0.5,22108750,125,176870.0,177406.0,164479,182142,2873.6,"layernorm_forward_kernel3(float *, float *, float *, const float *, const float *, const float *, int, int)"
+0.5,20023646,60,333727.4,333532.5,333021,336924,682.9,"permute_kernel(float *, float *, float *, const float *, int, int, int, int)"
+0.5,19574982,60,326249.7,326317.0,321661,330460,1850.7,"permute_kernel_backward(float *, const float *, const float *, const float *, int, int, int, int)"
+0.4,17453302,120,145444.2,145374.5,144735,147774,527.8,"residual_forward_kernel(float *, float *, float *, int)"
+0.2,9264554,60,154409.2,154239.0,150847,162622,2819.9,"unpermute_kernel_backward(float *, const float *, int, int, int, int)"
+0.2,6532609,60,108876.8,108959.0,102239,115199,2454.8,"unpermute_kernel(float *, float *, int, int, int, int)"
+0.0,927510,5,185502.0,186046.0,181982,189598,3382.7,"encoder_backward_kernel(float *, float *, const float *, const int *, int, int, int)"
+0.0,613945,5,122789.0,123711.0,121023,124062,1531.6,"encoder_forward_kernel3(float4 *, const int *, const float4 *, const float4 *, int, int, int)"
+

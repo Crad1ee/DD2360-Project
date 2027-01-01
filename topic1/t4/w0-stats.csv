@@ -1,0 +1,39 @@
+Generating SQLite file runs/topic1-m1vyZEec/w0.sqlite from runs/topic1-m1vyZEec/w0.nsys-rep
+Processing [runs/topic1-m1vyZEec/w0.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/nvtx_gpu_proj_sum.py]... 
+Range,Style,Total Proj Time (ns),Total Range Time (ns),Range Instances,Proj Avg (ns),Proj Med (ns),Proj Min (ns),Proj Max (ns),Proj StdDev (ns),Total GPU Ops,Avg GPU Ops,Avg Range Lvl,Avg Num Child
+:update,PushPop,5134301592,5134900115,5,1026860318.4,1026001580.0,1019919747,1035945541,5853448.1,2470,494.0,0.0,4.0
+:backward,PushPop,3171213788,22012573,5,634242757.6,633374767.0,630607887,641478231,4441435.1,1580,316.0,1.0,0.0
+:forward,PushPop,1877792515,1878379649,5,375558503.0,377249810.0,367948319,378131781,4275735.5,875,175.0,1.0,49.0
+:head,PushPop,459527990,35390,5,91905598.0,91869204.0,91303855,92906698,609658.5,5,1.0,2.0,0.0
+:up,PushPop,327484481,436745,60,5458074.7,5481944.0,4254676,5741252,243452.9,60,1.0,2.0,0.0
+:down,PushPop,325750131,430111,60,5429168.8,5452456.0,4157429,5634341,204322.0,60,1.0,2.0,0.0
+:qkv,PushPop,249505088,479411,60,4158418.1,4160309.5,3225631,4587026,195984.2,60,1.0,2.0,0.0
+:proj,PushPop,84264675,467094,60,1404411.3,1412689.5,1091829,1461873,61589.0,60,1.0,2.0,0.0
+:optimizer,PushPop,67777035,54931,5,13555407.0,13551541.0,13551031,13570901,8674.8,5,1.0,1.0,0.0
+:clear,PushPop,16403768,380721,5,3280753.6,3282175.0,3276158,3284478,3716.6,10,2.0,1.0,0.0
+
+Processing [runs/topic1-m1vyZEec/w0.sqlite] with [/opt/nvidia/nsight-compute/2025.3.1/host/target-linux-x64/reports/cuda_gpu_kern_sum.py]... 
+Time (%),Total Time (ns),Instances,Avg (ns),Med (ns),Min (ns),Max (ns),StdDev (ns),Name
+28.3,1446532365,245,5904213.7,4587026.0,1091829,92906698,12547348.2,"matmul_forward_kernel4(float *, const float *, const float *, const float *, int, int)"
+24.7,1265097684,245,5163664.0,4416563.0,1159348,90332889,11477314.7,volta_sgemm_128x64_nn
+16.2,828799310,240,3453330.5,3971271.5,1112757,5343498,1434472.5,volta_sgemm_128x64_nt
+11.8,604202165,125,4833617.3,1582544.0,1527312,85969510,15916872.2,volta_sgemm_64x64_nt
+4.6,236104771,120,1967539.8,2013099.0,1412529,2372104,141619.9,volta_sgemm_128x64_tn
+4.4,225199385,120,1876661.5,1860940.5,1762926,2021739,63935.6,volta_sgemm_64x64_nn
+1.5,78935796,60,1315596.6,1315026.0,1309970,1327378,3409.2,"softmax_autoregressive_backward_kernel(float *, const float *, const float *, int, int, int, float)"
+1.3,67777035,5,13555407.0,13551541.0,13551031,13570901,8674.8,"adamw_kernel2(float *, float *, float *, float *, long, float, float, float, float, float, float, float)"
+1.3,65195942,60,1086599.0,1086212.5,1075701,1096852,4357.7,"softmax_forward_kernel5(float *, float, const float *, int, int)"
+1.0,53270333,5,10654066.6,10669043.0,10597266,10683796,34100.2,"fused_classifier_kernel3(float *, float *, float *, const float *, const int *, int, int, int, int)"
+0.9,47120309,125,376962.5,376540.0,373564,386844,2327.6,"layernorm_backward_kernel2(float *, float *, float *, const float *, const float *, const float *, const float *, const float *, int, int, int)"
+0.8,40295146,240,167896.4,148622.5,89951,289597,80353.9,"matmul_backward_bias_kernel4(float *, const float *, int, int, int)"
+0.7,34151907,60,569198.4,568586.0,565659,579738,2768.4,"gelu_backward_kernel(float *, const float *, const float *, int)"
+0.5,24564515,60,409408.6,409483.5,402364,416348,2269.4,"gelu_forward_kernel(float *, const float *, int)"
+0.4,22114686,125,176917.5,177470.0,165438,181150,2582.9,"layernorm_forward_kernel3(float *, float *, float *, const float *, const float *, const float *, int, int)"
+0.4,19977137,60,332952.3,332956.0,332316,334333,320.7,"permute_kernel(float *, float *, float *, const float *, int, int, int, int)"
+0.4,19202462,60,320041.0,320012.5,317405,324157,1475.9,"permute_kernel_backward(float *, const float *, const float *, const float *, int, int, int, int)"
+0.3,17213294,120,143444.1,143406.5,142719,144414,372.7,"residual_forward_kernel(float *, float *, float *, int)"
+0.2,9048385,60,150806.4,150558.0,146974,164958,3392.9,"unpermute_kernel_backward(float *, const float *, int, int, int, int)"
+0.1,6526045,60,108767.4,108927.0,101983,111262,1540.3,"unpermute_kernel(float *, float *, int, int, int, int)"
+0.0,925654,5,185130.8,185598.0,182078,189438,3129.8,"encoder_backward_kernel(float *, float *, const float *, const int *, int, int, int)"
+0.0,615482,5,123096.4,122943.0,121342,124863,1654.6,"encoder_forward_kernel3(float4 *, const int *, const float4 *, const float4 *, int, int, int)"
+
