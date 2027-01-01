@@ -1,0 +1,38 @@
+\section*{Profiling the training step (Topic 1)}
+\begingroup
+\small
+\setlength{\parskip}{0.35em}
+We profiled both versions of the same trainer~\cite{project} separately on a Colab
+Tesla T4 (SM75, CUDA 13.0, TF32 off). Nsight Systems 2025.3 projected NVTX ranges
+onto the GPU for updates 6--10, excluding validation. We summed each site's calls
+per update and averaged five updates. The T4 and RTX results are separate.
+As a baseline check, both T4 \code{kernel4} runs reproduced the first 20
+training losses of an earlier unmodified \code{llm.c} run on a T4 within
+$3\times10^{-6}$ using the same checkpoint and training order.
+
+\par\smallskip
+\noindent\makebox[\linewidth]{
+\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+\textbf{ms/update} & \textbf{QKV} & \textbf{Attn.\ out} & \textbf{MLP up} &
+\textbf{MLP down} & \textbf{Vocab.} & \textbf{All 49}\\
+\midrule
+\code{kernel4} & 49.90 & 16.85 & 65.50 & 65.15 & 91.91 & 289.31\\
+V4 with casts  & 14.79 &  5.45 & 19.35 & 19.98 & 21.84 &  81.42\\
+\bottomrule
+\end{tabular}
+}\par\smallskip
+
+The vocabulary head was the largest single site, but the two MLP projections
+together cost 130.65\,ms. The 49 calls accounted for 77.0\% of forward time and
+28.2\% of the projected update. V4 reduced their combined time by a factor of $3.55$,
+including 11.34\,ms for 98 casts. For one MLP expansion, Nsight Compute counted
+zero Tensor instructions in \code{kernel4} and 9,437,184 in V4 on this T4.
+
+In four separate runs without profiling (\code{kernel4}, V4, V4, \code{kernel4}),
+mean wall time over updates 6--20 fell from 1,203.0 to 1,015.5\,ms, giving 18.46\%
+higher throughput. The individual pairs gained 16.34\% and 20.58\%.
+Backpropagation already dominated the original trace (61.8\%) and
+took 78.2\% with V4. The next step is to profile the two gradient products in each linear layer.
+\endgroup

@@ -1,0 +1,4 @@
+*.pdf binary
+*.nsys-rep binary
+t4/* -text -whitespace
+reference/* -text -whitespace
