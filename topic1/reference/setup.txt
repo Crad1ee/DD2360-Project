@@ -1,0 +1,26 @@
+train_gpt2_fp32.cu: OK
+dataloader.h: OK
+rand.h: OK
+tokenizer.h: OK
+utils.h: OK
+name, compute_cap, memory.total [MiB], driver_version
+Tesla T4, 7.5, 15360 MiB, 580.82.07
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2025 NVIDIA Corporation
+Built on Wed_Aug_20_01:58:59_PM_PDT_2025
+Cuda compilation tools, release 13.0, V13.0.88
+Build cuda_13.0.r13.0/compiler.36424714_0
+/usr/local/bin/nsys
+NVIDIA Nsight Systems version 2025.3.1.0
+/usr/local/cuda/bin/ncu
+NVIDIA (R) Nsight Compute Command Line Profiler
+Copyright (c) 2018-2025 NVIDIA Corporation
+Version 2025.3.1.0 (build 36398880) (public-release)
+tiny_shakespeare_train.bin: OK
+tiny_shakespeare_val.bin: OK
+gpt2_tokenizer.bin: OK
+gpt2_124M.bin: OK
+mkdir -p build/llmc
+cp utils.h dataloader.h tokenizer.h rand.h build/llmc/
+touch build/llmc/.ready
+nvcc -O3 --use_fast_math -std=c++17 -lineinfo -arch=native -I. -Ibuild train_gpt2_fp32.cu -lcublas -lcublasLt -o build/reference
