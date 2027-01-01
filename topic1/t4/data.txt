@@ -1,0 +1,8 @@
+/tmp/tmp.qDJrCWZpyZ/gpt2_124M.bin: OK
+gpt2_124M.bin: OK
+/tmp/tmp.qDJrCWZpyZ/gpt2_tokenizer.bin: OK
+gpt2_tokenizer.bin: OK
+/tmp/tmp.qDJrCWZpyZ/tiny_shakespeare_train.bin: OK
+dev/data/tinyshakespeare/tiny_shakespeare_train.bin: OK
+/tmp/tmp.qDJrCWZpyZ/tiny_shakespeare_val.bin: OK
+dev/data/tinyshakespeare/tiny_shakespeare_val.bin: OK
