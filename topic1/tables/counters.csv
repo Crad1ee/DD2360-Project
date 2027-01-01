@@ -1,0 +1,6 @@
+metric,kernel4,V4
+sm__inst_executed_pipe_tensor.sum,0.0,9437184.0
+sm__throughput.avg.pct_of_peak_sustained_elapsed,72.63,39.39
+dram__throughput.avg.pct_of_peak_sustained_elapsed,18.31,31.35
+sm__warps_active.avg.pct_of_peak_sustained_active,48.62,24.83
+launch__registers_per_thread,123.0,141.0
