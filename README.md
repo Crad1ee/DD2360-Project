@@ -12,6 +12,10 @@ On one RTX 4070 Ti SUPER, V4 raised GPT-2 124M training throughput from **30,968
 
 Each row comes from a separate measurement. The speedups compare the implementations and their input precisions together. [Experiment details and raw logs](results/README.md) include the timing protocol, per-layer comparisons with cuBLAS and cuBLASLt, and numerical checks.
 
+## Topic 1 · In-training profile
+
+[Profiling methods, raw evidence and report section](topic1/README.md) compare the same kernel4 and V4 trainers on a separate Tesla T4. Run `python3 topic1/analyse.py` offline to rebuild the tables. Keep the T4 results separate from the RTX measurements above.
+
 ## Reproduce the results
 
 Use Linux with GNU Make, Python 3, a CUDA toolkit with `nvcc`, cuBLAS, cuBLASLt and a compatible NVIDIA driver. The measured system used CUDA 13.4 and a 16 GB GPU. The Makefile defaults to `sm_89`. For a different Tensor Core GPU, set `ARCH` to its compute capability without the decimal point before the first build.
