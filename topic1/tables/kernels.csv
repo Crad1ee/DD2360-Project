@@ -1,0 +1,4 @@
+mode,kernel,launches_per_step,ms_per_step
+0,matmul_forward_kernel4,49,289.306473
+4,wmma_v4,49,69.9774658
+4,fp32_to_fp16,98,11.3366518
